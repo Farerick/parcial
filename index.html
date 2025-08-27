@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="style.css" rel="stylesheet">
+  </head>
+  <body>
+    <!--Navbar-->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand me-auto" href="#">
+            <img src="https://64.media.tumblr.com/ebca57a397d33574d7344d94e5dbf43b/daabce5858f58536-a6/s1280x1920/5ab7daed5b7f66bb0100787bffb8ff5d84f09616.pnj" alt="Logo" height="60">
+        </a>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+                <img src="https://64.media.tumblr.com/ebca57a397d33574d7344d94e5dbf43b/daabce5858f58536-a6/s1280x1920/5ab7daed5b7f66bb0100787bffb8ff5d84f09616.pnj" alt="Logo" height="60">
+            </h5>
+            
+            <button type="button" class="btn-close offcanvas-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2 active" aria-current="page" href="#">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" class="about-title" href="#About">Historia</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#Characters">Eventos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link mx-lg-2" href="#Galeria">Galeria</a>
+              </li>
+             
+              
+            </ul>
+          </div>
+        </div><!-- Botón modo oscuro animado -->
+        
+       <a href="#" class="login-button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+    <!--End Navbar-->
+    <!-- Modal de Login Mejorado -->
+<div class="modal fade characterL-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" style="border:2.5px solid #e62429;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="loginModalLabel">Iniciar Sesión</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control login-input" id="loginEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Contraseña</label>
+            <input type="password" class="form-control login-input" id="loginPassword" required>
+          </div>
+          <button type="submit" class="btn character-modal-btn w-100">Entrar</button>
+        </form>
+        <div class="text-center mt-3">
+          <span>¿No tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Regístrate</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Registro Mejorado -->
+<div class="modal fade character-modal" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" style="border:2.5px solid #e62429;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="registerModalLabel">Registro de Usuario</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="registerName" class="form-label">Nombre</label>
+            <input type="text" class="form-control login-input" id="registerName" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control login-input" id="registerEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Contraseña</label>
+            <input type="password" class="form-control login-input" id="registerPassword" required>
+          </div>
+          <div class="mb-3">
+            <label for="registerConfirmPassword" class="form-label">Confirmar Contraseña</label>
+            <input type="password" class="form-control login-input" id="registerConfirmPassword" required>
+          </div>
+          <button type="submit" class="btn character-modal-btn w-100">Registrarse</button>
+        </form>
+        <div class="text-center mt-3">
+          <span>¿Ya tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Inicia sesión</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!--hero section-->
+    <section class="hero-section">
+      <div class="container py-5">
+        <div class="row justify-content-center align-items-center mb-4">
+          <div class="col-12 text-center">
+            <h1 class="spiderverse-title">¡Listo para las fiestas novembrinas?!</h1>
+            <p class="lead text-white spiderverse-desc mx-auto" style="max-width: 600px;">
+              La independencia se celebra con color, música y tradición… ¿te unes?
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--End hero section-->
+    <section class="about-section my-5" id="About">
+      <div class="container py-5">
+        <div class="row justify-content-center align-items-center mb-4">
+          <div class="col-md-4 text-center mb-3 mb-md-0">
+            <img src="https://ipcc.gov.co/wp-content/uploads/2024/08/Imagen-de-las-Fiestas1.jpeg" alt="Spiderman" class="img-fluid rounded shadow" style="max-height: 1500px; animation: fadeInLeft 1.2s;">
+          </div>
+          <div class="col-md-8 text-center text-md-start">
+            <h2 class="about-title">Historia</h2>
+            <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+             Las fiestas tienen su origen en un hecho histórico muy importante: el 11 de noviembre de 1811, Cartagena de Indias se convirtió en la primera ciudad de Colombia (y la segunda de América Latina, después de Caracas) en declarar su independencia absoluta de España.
+            </p>
+            <p class="text-light about-desc mb-3 mx-auto"style="max-width: 700px;">
+              Este día marcó un antes y un después, porque Cartagena decidió no solo liberarse del dominio español, sino también servir de ejemplo y faro de libertad para el resto del continente. Por eso se ganó el título de la “Ciudad Heroica”.
+            </p>
+
+            <p class="text-light about-desc mb-3 mx-auto"style="max-width: 700px;">
+              Las Fiestas Novembrinas no son solo una rumba gigante, sino una manera de honrar la memoria de los próceres, reafirmar la identidad cartagenera y exaltar la herencia afrodescendiente que dio fuerza a la independencia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Cards Section characters Mejorada -->
+    <section class="characters-cards-section my-5" id="Characters">
+      <div class="container py-5">
+        <div class="text-center mb-4">
+          <h2 class="characters-cards-title">Conoce los Eventos</h2>
+          <p class="characters-cards-desc">Explora los diferentes Eventos </p>
+        </div>
+        <div class="Characters-cards-frame">
+<div class="row g-4 justify-content-center">
+  <div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+    
+      <h5 style="margin:10px 0 5px 0;">Agregar evento</h5>
+      <p style="font-size:0.95rem;text-align:center;">Agrega un nuevo evento para estar al tanto de los conciertos y actividades que se realizaran en estas fiestas</p>
+      <button type="button" class="btn character-modal-btn" data-bs-toggle="modal" data-bs-target="#modal616">Agregar</button>
+    </div>
+  </div>
+</div>
+  <!-- Cards Evento -->
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://elgetsemanicense.com/images/noticias/j2JgR-AngelesSomos.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Desfile Tradición Festiva</h5>
+      <p style="font-size:0.95rem;text-align:center;">Las candidatas para el reinado se desfilarán en vestidos artesenales que rinden homenaje a aspectos de la cultura Cartagenera y las fiestas pasadas. Habrá música en vivo también.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://www.cartagenaexplorer.com/wp-content/uploads/2025/07/programacion-fiestas-de-noviembre-cartagena-muestra-de-talento-840x630.jpg" alt="Evento" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Noche de Talentos</h5>
+      <p style="font-size:0.95rem;text-align:center;">En este evento anual, las candidatas muestran su talento entre música y baile. La entrada es gratuita, pero el teatro suele llenarse con anticipación.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>  
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://cloudfront-us-east-1.images.arcpublishing.com/vanguardiaeluniversal/3UZVQH7YVRHXPCPMUJET5CYBII.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Cabildo Escuela Normal Superior de Cartagena</h5>
+      <p style="font-size:0.95rem;text-align:center;">Un desfile organizado por la Escuela Normal Superior de Cartagena. En años pasados ha comenzado en Las Bovedas y terminado en a la Plaza de Coches y el Torre del Reloj.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://64.media.tumblr.com/47858066b5c998726b1600227adcaad2/ca3d3c3326b827de-7b/s1280x1920/dcdfc11440c92bad2dbb6f57669b2314a9970e81.pnj" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Cabildo Vivo de Bocachica Itmina Fanti</h5>
+      <p style="font-size:0.95rem;text-align:center;">El cabildo del pueblo de Bocachica con presentaciones culturales.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://64.media.tumblr.com/82933e81112983f5a1d8f3caf77c90e8/ca3d3c3326b827de-dd/s1280x1920/00dba3818f79019dd42ce9c571ccf43b48e9dd1d.pnj" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Bolívar 1600</h5>
+      <p style="font-size:0.95rem;text-align:center;">El anuncio de la agenda original solo incluye el nombre del evento. Basado en la ubicación y el hecho que es un evento de dos días que sigue mañana después del Bando, asumo que será presentación de música y baile.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://ipcc.gov.co/wp-content/uploads/2024/11/Bando3-1024x582.jpeg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Desfile y Bando de las Fiestas de Independencia </h5>
+      <p style="font-size:0.95rem;text-align:center;">El evento principal reúne danzas, música, carrozas y a las candidatas de los reinados, junto con artistas invitados aún por confirmar.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://nuevalengua.com/wp-content/uploads/2023/06/Cabildo-1.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Cabildo de Getsemaní</h5>
+      <p style="font-size:0.95rem;text-align:center;">Siempre hay buen ambiente y fiesta en la plaza después del desfile y como es el último día de las fiestas con un festivo el lunes, se espera lo mismo.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://64.media.tumblr.com/163bb36035d0f9222030db11cbe85e2a/ca3d3c3326b827de-0a/s1280x1920/ad8b66abb102480f770133e92532909b96633836.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;text-align:center">Salsa a la Plaza</h5>
+      <p style="font-size:0.95rem;text-align:center;">Presentación de música salsa en vivo. El anuncio de la agenda no tiene artistas específicas programados.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- MODALS MARVEL RIVALS PERSONAJES -->
+<!-- Spiderman -->
+<div class="modal fade character-modal" id="modal616" tabindex="-1" aria-labelledby="modal616Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="spiderman">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modal616Label">Spiderman</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d13.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Spiderman" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Balanceándose por la arena en sus líneas web características, su amigable vecindario Spider-Man, también conocido como Peter Parker, toma a sus rivales por sorpresa con astutos y pegajosos estallidos de redes y ataques inesperados desde arriba. ¡Cuidado... aquí viene el Spider-Man!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Venom -->
+<div class="modal fade character-modal" id="modalVenom" tabindex="-1" aria-labelledby="modalVenomLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="venom">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalVenomLabel">Venom</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d14.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Venom" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Usando su cuerpo mejorado con simbiontes como el arma viviente perfecta, Eddie Brock y su aliado alienígena están siempre listos para desatar ataques feroces contra cualquiera que considere enemigo. Aquellos atrapados por los tentáculos de Venom no tienen más remedio que rendirse ante este depredador insaciable.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Black Panther -->
+<div class="modal fade character-modal" id="modalSuperior" tabindex="-1" aria-labelledby="modalSuperiorLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Black Panther">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalSuperiorLabel">Black Panther</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d1.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Black Panther" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">T'Challa, rey de Wakanda, empuña la combinación perfecta de la tecnología de vanguardia de Vibranium y el poder ancestral extraído del Dios Pantera, Bast. La Pantera Negra espera el momento oportuno hasta que se infiltra elegantemente en las líneas enemigas y comienza su caza.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Emma Frost -->
+<div class="modal fade character-modal" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Emma">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modal3Label">Emma Frost</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://r.res.easebar.com/pic/20250408/8a48f02e-4525-42e9-b465-38e228aee7db.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Emma Frost" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Para Emma Frost, la guerra es la forma más pura de arte. Con sus formidables habilidades telepáticas, teje intrincadamente una red mental mortal que atrapa a sus enemigos, mientras que su indestructible forma de diamante le permite llevar a sus compañeros de equipo sin miedo a la refriega. ¡Emma siempre elegante y serena reina como la única verdadera reina del campo de batalla!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Loki -->
+<div class="modal fade character-modal" id="modalMiles" tabindex="-1" aria-labelledby="modalMilesLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Loki">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalMilesLabel">Loki</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d7.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Loki" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">¿Qué mayor emoción hay para un Dios de la Travesura que burlar a sus enemigos? El astuto embaucador Loki usa sus ilusiones y habilidades para cambiar de forma para entrar y salir del combate, jugando con los enemigos en todo momento.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Jeff el tiburón -->
+<div class="modal fade character-modal" id="modalNoir" tabindex="-1" aria-labelledby="modalNoirLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Jeff">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalNoirLabel">Jeff el tiburón</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d23.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Jeff el tiburón" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">La mayoría de los tiburones terrestres son criaturas feroces de las profundidades... ¡pero Jeff no! Este pequeño y adorable tiburón terrestre aporta un toque de alegría y curación a cada batalla. Pero si la marea cambia, Jeff puede transformarse en una bestia voraz, tragándose un ejército de enemigos en un trago gigante!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Black Widow -->
+<div class="modal fade character-modal" id="modalScarlet" tabindex="-1" aria-labelledby="modalScarletLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Black Widow">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalScarletLabel">Black Widow</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://r.res.easebar.com/pic/20241205/7e34f06f-150f-4ad3-8c86-2c7c73e95493.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Black Widow" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Natasha Romanova es la espía más elitista del mundo en cualquier época. Su dominio del rifle de francotirador elimina objetivos desde lejos, mientras que sus porras de choque neutralizan las amenazas a corta distancia. ¡Black Widow está encerrada, cargada y lista para dar un mordisco fatal!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Moon Knight -->
+<div class="modal fade character-modal" id="modalSpectacular" tabindex="-1" aria-labelledby="modalSpectacularLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Moon Knight">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalSpectacularLabel">Moon Knight</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d26.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Moon Knight" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Como avatar del dios egipcio de la venganza, el cuerpo de Marc Spector ha sido realzado por el propio Khonshu. Bañado en un aura luminosa que atraviesa la oscuridad, Moon Knight se desliza durante la noche, listo para dorar a sus enemigos con los Ankhs sagrados de su maestro.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Iron Man -->
+<div class="modal fade character-modal" id="modalLego" tabindex="-1" aria-labelledby="modalLegoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Iron Man">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalLegoLabel">Iron Man</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d6.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Iron Man" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Armado con un intelecto superior y un traje de batalla nanotecnológico de su propio diseño, Tony Stark está junto a los dioses como el Invencible Iron Man. Su armadura de última generación convierte cualquier campo de batalla en su patio de recreo personal, permitiéndole robar el foco que tanto desea.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Iron Fist -->
+<div class="modal fade character-modal" id="modalPunk" tabindex="-1" aria-labelledby="modalPunkLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Iron Fist">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalPunkLabel">Iron Fist</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://r.res.easebar.com/pic/20241201/18ea989f-ba46-432d-93c3-87463215de53.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Iron Fist" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Lin Lie es un maestro de las artes marciales chinas que una vez empuñó la espada destrozada de Fu Xi. Después de fusionar sus piezas con el poderoso Chi de Shou-Lao, está preparado para golpear a sus enemigos con la gracia y la fuerza de un dragón altísimo como el último Puño de Hierro inmortal.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Capitan America -->
+<div class="modal fade character-modal" id="modalPenny" tabindex="-1" aria-labelledby="modalPennyLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Capitan America">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalPennyLabel">Capitan America</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d24.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Capitan America" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Mejorado por el suero de súper soldado, Steven Rogers usa su escudo Vibranium y su extenso entrenamiento de combate para enfrentar cualquier amenaza a la justicia. Cuando el Capitán América reúne a sus tropas, ¡una ola de coraje recorre el campo de batalla!</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Hela -->
+<div class="modal fade character-modal" id="modalUltimate" tabindex="-1" aria-labelledby="modalUltimateLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-character="Hela">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalUltimateLabel">Hela</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="https://www.marvelrivals.com/pc/gw/5da825b19a6a/heros/d5.png?v=20241123" class="img-fluid rounded shadow mb-3" alt="Hela" style="max-height: 260px; object-fit: contain;">
+        <p class="character-modal-desc">Como Diosa de la Muerte, Hela ejerce un control supremo sobre las almas caídas que residen en Hel. Con un susurro inquietante y un asesinato de cuervos, la reina del inframundo cosecha con gracia las almas de sus enemigos sin una onza de misericordia.</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="modal fade" id="modalVenom" tabindex="-1" aria-labelledby="modalVenomLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalVenomLabel">Venom</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <img src="https://64.media.tumblr.com/2e4985e552c2d1ba7037ddcf1ff2ff08/5489920d7880aa57-86/s540x810/5e1a48729da059319c345c2394522ec73df0a79a.gif" class="img-fluid rounded mb-3" alt="Venom">
+        <p><strong>Venom</strong> es la unión de Eddie Brock y el simbionte alienígena. Juntos poseen fuerza, velocidad y la habilidad de crear telarañas propias. Aunque comenzó como villano, a veces actúa como anti-héroe.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Spiderman Mejorado -->
+<div class="modal fade character-modal" id="modalDuende" tabindex="-1" aria-labelledby="modalDuendeLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="spiderman">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalDuendeLabel">Spiderman - Trajes</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="character-modal-desc mb-3">¡Explora los trajes más icónicos de Spiderman y personaliza tu experiencia en Marvel Rivals!</p>
+        <!-- Carrusel de skins -->
+        <div id="spidermanCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/a7986986e4b1804b1d029c917af78f42/c92d66c65441fd92-e1/s500x750/d7438745016694177a4da724a671ea2c15e0b1b0.webp" class="d-block w-100 h-100" alt="Spiderman Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/cc4a81da73d73ca2677ae4316e965730/c92d66c65441fd92-f8/s500x750/17aa8f91df738f2308c93e6acaec8682f4e6f81f.webp" class="d-block w-100 h-100" alt="Spiderman 2099" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/182596674e1a8ea4d64d7fb68834932a/c92d66c65441fd92-e6/s500x750/237302eb701851d4377361967559ab770c82459a.webp" class="d-block w-100 h-100" alt="Spider-Armor" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/05daaf2e36dce54f0784312d55842d92/c92d66c65441fd92-d4/s500x750/3f083dc7314263fe7f2111ae0f4f3cf59bd88a8f.webp" class="d-block w-100 h-100" alt="Spider-Armor" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/38ef6e8ebcadda35d4d479c3c3538b23/c92d66c65441fd92-3a/s500x750/e5c9d3451c333bdec514c1e2b3b3f390e10b6976.webp" class="d-block w-100 h-100" alt="Spider-Armor" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/72f8513c961f1c3eeaf19992239b3b13/c92d66c65441fd92-96/s500x750/0b8a76271b4a0d866c4131c78ec593b46fdf0a7c.webp" class="d-block w-100 h-100" alt="Spider-Armor" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#spidermanCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#spidermanCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Venom -->
+<div class="modal fade character-modal" id="modalVenom2" tabindex="-1" aria-labelledby="modalVenom2Label" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="venom">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalVenom2Label">Venom - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="venomCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/ff0706b5043c62b9061279d5e40c5466/d27e669d1c51fc32-81/s500x750/713784d22ca741670b2b8c809c5e219be0842174.webp" class="d-block w-100 h-100" alt="Venom Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/17ffdc2ec8558cc44ddfec037789c912/d27e669d1c51fc32-0c/s500x750/8ef578188c5efeab8d02081d2b06962d3e7f947e.webp" class="d-block w-100 h-100" alt="Anti-Venom" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/c106aa9286dc73170ecabbf741292394/d27e669d1c51fc32-de/s500x750/5b28159649b63b1aafeda1101aab49c90a164d9b.webp" class="d-block w-100 h-100" alt="Venom Mac Gargan" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#venomCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#venomCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cosmetics Black Panther -->
+<div class="modal fade character-modal" id="modalOctopus" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="blackpanther">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Black Panther - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/be93381deeb429be14d46cdfe6254c21/10fa52ad53a4bb88-90/s500x750/7daf838c2806f90f04bbd15b9e8bc193d48de2fb.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/e441626eb47f1421bf1040c9f645e6b6/10fa52ad53a4bb88-b4/s500x750/b5c7cd01e254d56be7f448d159cfa30d7c5d9680.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/c6e1a4f7315e3f6ac0b7e30ad1c4e648/10fa52ad53a4bb88-0c/s500x750/5d2c94e78b5b31529c9a0ce7fc2b59ecbe750d70.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Emma Frost -->
+<div class="modal fade character-modal" id="modalSand" tabindex="-1" aria-labelledby="modalSandLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Emma">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Emma Frost - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/1eada2448a9a1e0c4c3695afdaea99f7/f6b409aaaf6e2b4d-11/s500x750/5a4f7e21f7e293c0ee3dd3352e5826718a060304.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/0b2e2c5b9d379c06c971ee99e5a7568c/f6b409aaaf6e2b4d-b7/s500x750/f233f901488b8a28d9052e0eb74b03025437592d.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Loki -->
+<div class="modal fade character-modal" id="modalElectro" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Loki">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Loki- Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/db730d228192dafead3a31aa09ba8b94/b886e5a728338b4b-34/s500x750/e2eac88e3907410fbfccde49defad47e4043ddca.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/0eb9196508449034d372e28f37d4e1d3/b886e5a728338b4b-e2/s500x750/4ac2771c1889bd590abfb718c363fe7b742ff6f8.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/4b682723e8732bdb1de22a31b7e9e911/b886e5a728338b4b-f0/s500x750/8c5471a5e605aa8a9834217441608134ea9ce33b.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Jeff el tiburón -->
+<div class="modal fade character-modal" id="modalMysterio" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Jeff">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Jeff el tiburón - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/65c2d997429180d0f4b850b6e47188de/53ac06cb1359c6b2-99/s500x750/c997389d302948ab44187f9113ff3781b15d6409.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/95b63f2e83b07ec0f3f4d6c0684c389e/53ac06cb1359c6b2-5c/s500x750/c171db050cc97ac2fe643b9e32e33af6fb4d6663.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/55f83c4994d8d1cadf66b91291b266d9/53ac06cb1359c6b2-04/s500x750/1640e8c79a326a9d81ed0e58413ef5fda323016b.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Black Widow -->
+<div class="modal fade character-modal" id="modalSpot" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Black Widow">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Black Widow - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/b946ce41ed87de36b660bd13b9ab882d/5b3e28d4e03cd23c-34/s500x750/bb35bd49255337b8f45f027fd79a29e809b22841.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/4bb85c868bdbeb49eacce58ba3480943/5b3e28d4e03cd23c-78/s500x750/043a375f6bd435ee19e1c9b8f6c72cea18e6cce5.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/826d4d1e6e76253282deed085ff276db/5b3e28d4e03cd23c-71/s500x750/43855c75a262121283bc62946411ce26666ce726.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Moon Knight -->
+<div class="modal fade character-modal" id="modalProwler" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Moon Knight">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Moon Knight - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/647615d5b109bb2a308767b1650457bb/84a398ae361591ca-33/s500x750/b58c3f8e9a52e85e0e0602259082cd13f9f9ce4b.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/bc47f0ee43c2b74647f2b2063df2269f/84a398ae361591ca-5f/s500x750/aed72168ca286ccb8bd9c8697e4d76be7aa13eb2.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/368ca00e3cd4b8ee3ed342eac2177108/84a398ae361591ca-52/s500x750/5488f04ca4a29705c1368e18692af6a1d3aadf94.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Iron Man -->
+<div class="modal fade character-modal" id="modalBuitre" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Iron Man">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Iron Man - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/6e8eb7a91c8f10e269f1d84dfe553ae2/9845076834ac5649-b1/s500x750/bee96f91c718b6667815d51c54a574d7a0148c05.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/9e620638562af3be4f4f8c6dce28b05d/9845076834ac5649-73/s500x750/2c9d564d0173e2ee5ca44554777113ef26bc2399.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/2294d52b0d30cf6f9cbaaaafaa0b6812/9845076834ac5649-db/s500x750/5a9d91ab1a7000c9e46c877a0a4bb23baf2ca26a.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Iron Fist -->
+<div class="modal fade character-modal" id="modalKing" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Iron Fist">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Iron Fist - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="Iron FistCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/8199f94c6c8378a6915f20e4e671e0d6/2a7cba25c244ce0b-79/s500x750/8772a8a3effe6f413705f26c113152c23d7436de.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/98768376f8fc57a8d4bb282e6044eb14/2a7cba25c244ce0b-29/s500x750/dac51142e3d73d52127b3e7dad32f8d226905358.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/26eac8870dca790e0e44fb3d6988cc93/2a7cba25c244ce0b-48/s500x750/c827f6bc388148d9b984055d63d082055eb10f7b.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Capitan America -->
+<div class="modal fade character-modal" id="modalLagarto" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Capitan America">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Capitan America - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/f3f15ead0ef4448c253a2c4b4ed0b179/53be5ca3dc59e6b1-99/s500x750/32cde87e24d5a53e1ffd2da65f2a6c7b48de211b.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/04c7dd1b9335d9d93e42a14aa327df55/53be5ca3dc59e6b1-28/s500x750/49da96d50173b5ec1eadba951123ee3ad5297aa0.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/fde05e252273ace19cd08f3867cdafee/53be5ca3dc59e6b1-f4/s500x750/86ee871c320c781ad8449d4e6dbd01370ba8c002.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Cosmetics Hela -->
+<div class="modal fade character-modal" id="modalCarnage" tabindex="-1" aria-labelledby="modalOctopusLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content character-modal-content" data-cosmetic="Hela">
+      <div class="modal-header border-0">
+        <h5 class="modal-title character-modal-title" id="modalOctopusLabel">Hela - Skins</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="blackpantherCosmeticCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+          <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 350px; margin: 0 auto;">
+            <div class="carousel-item active">
+              <img src="https://64.media.tumblr.com/32e6f8d327dfc1fc22785da5de55cc80/e3fc8fe1789b3508-d5/s500x750/d0eac5035777fccd9223b0624b79d48f44615dbe.webp" class="d-block w-100 h-100" alt="Black Panther Classic" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/9bda9e7c3a0748bf5ff09b52488b0262/e3fc8fe1789b3508-26/s500x750/1b3eae07a7b86384a8d6c135c11ede7e3ce6dc27.webp" class="d-block w-100 h-100" alt="Shuri Black Panther" style="object-fit:cover;">
+            </div>
+            <div class="carousel-item">
+              <img src="https://64.media.tumblr.com/9b83bc96a29911681ac7e2f1c19f66ee/e3fc8fe1789b3508-2c/s400x600/384061ca27de15bdeccb67820a92f10ef458ea35.webp" class="d-block w-100 h-100" alt="Ultimate Black Panther" style="object-fit:cover;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#blackpantherCosmeticCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ <!--hero section Cosmetics-->
+    <section class="hero-section2" id="Galeria">
+      <div class="container py-5">
+        <div class="row align-items-center mb-4">
+          <!-- Título y texto -->
+          <div class="col-md-5 mb-3 mb-md-0">
+            <h2 class="Cosmetics-title">Galeria</h2>
+            <p class="text-light Cosmetics-desc">
+             Los cosméticos en Marvel Rivals son elementos puramente visuales que permiten personalizar a los héroes y villanos sin afectar su jugabilidad. Incluyen skins, gestos, animaciones, emotes y efectos que dan estilo único a cada personaje, permitiendo que los jugadores expresen su identidad en las batallas.
+            </p>
+            <a href="#cards-Cosmetics" class="Cosmetics-btn">Ver galería de Cosmeticos</a>
+          </div>
+          <!-- Carrusel de cosmetics -->
+          <div class="col-md-7">
+            <div id="CosmeticsCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner rounded shadow" style="aspect-ratio: 1/1; max-width: 600px; max-height: 1200px; overflow: hidden;">
+                <div class="carousel-item active">
+                  <img src="https://64.media.tumblr.com/801a4a8a0136420a49e53c301c4bf9d9/9c2f6a74f8389bdd-56/s500x750/17744a99362903eab4d60ec8dff247de8f3ed957.webp" class="d-block w-100 h-100" alt="Duende Verde" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://64.media.tumblr.com/83cf7333b68883a78f46c36198341a53/9c2f6a74f8389bdd-df/s500x750/e1d70e472039e820b1a4e8eb8f48df480877c752.webp" class="d-block w-100 h-100" alt="Venom" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://64.media.tumblr.com/08e6dfa68199357a2c9bb3673d148e38/9c2f6a74f8389bdd-99/s500x750/114a400a5441a5fce61e34620743953fbe97e03f.webp" class="d-block w-100 h-100" alt="Doctor Octopus" style="object-fit:cover;">
+                </div>
+                <div class="carousel-item">
+                  <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXNsZHFhbjY1c3YwdHByMWloY284ODVseGI3M21zM3B1M3EwcWsxaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/iQ6nbRtdVaKHAjJvg2/giphy.gif" class="d-block w-100 h-100" alt="Spot" style="object-fit:cover;">
+                </div>
+                <!-- Agrega más villanos si lo deseas -->
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#CosmeticsCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#CosmeticsCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--End hero section-->
+    
+<!-- Cards de Cosmetics -->
+<section class="Cosmetics-cards-section my-5" id="cards-Cosmetics" style="position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(120deg,#1a1a1a 80%,#e62429 100%),url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #e6242922;overflow-x:hidden;">
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h2 class="Cosmetics-cards-title" style="font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-size:2.7rem;color:#fff;letter-spacing:2px;text-shadow:0 2px 16px #e62429,0 1px 0 #000;border-left:8px solid #e62429;padding-left:18px;margin-bottom:18px;animation:spiderverseTitlePop 1.2s cubic-bezier(.68,-0.55,.27,1.55);">Cosmeticos Destacados</h2>
+      <p class="Cosmetics-cards-desc" style="color:#bfc9ff;font-size:1.1rem;letter-spacing:1px;">Conoce a los cosmeticos de los personajes y mira cual te gusta mas :D</p>
+    </div>
+    <div class="Cosmetics-cards-frame" style="background:rgba(10,10,10,0.92);border:3px solid #e62429;border-radius:2rem;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #0008;margin:0 auto 2rem auto;max-width:1200px;padding:2.5rem 1.5rem 2rem 1.5rem;">
+      <div class="row g-4">
+        <div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://elgetsemanicense.com/images/noticias/j2JgR-AngelesSomos.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;">Desfile Tradición Festiva</h5>
+      <p style="font-size:0.95rem;text-align:center;">Las candidatas para el reinado se desfilarán en vestidos artesenales que rinden homenaje a aspectos de la cultura Cartagenera y las fiestas pasadas. Habrá música en vivo también.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+        <div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://elgetsemanicense.com/images/noticias/j2JgR-AngelesSomos.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;">Desfile Tradición Festiva</h5>
+      <p style="font-size:0.95rem;text-align:center;">Las candidatas para el reinado se desfilarán en vestidos artesenales que rinden homenaje a aspectos de la cultura Cartagenera y las fiestas pasadas. Habrá música en vivo también.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+        <div class="col-md-4 d-flex justify-content-center">
+  <div class="card">
+    <div class="content">
+      <img src="https://elgetsemanicense.com/images/noticias/j2JgR-AngelesSomos.jpg" alt="Spiderman" style="width:100%;height:200px;object-fit:cover;border-radius:4px;">
+      <h5 style="margin:10px 0 5px 0;">Desfile Tradición Festiva</h5>
+      <p style="font-size:0.95rem;text-align:center;">Las candidatas para el reinado se desfilarán en vestidos artesenales que rinden homenaje a aspectos de la cultura Cartagenera y las fiestas pasadas. Habrá música en vivo también.</p>
+      <button class="btn btn-danger btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#modal616">Ver más</button>
+    </div>
+  </div>
+</div>
+  
+      </div>
+    </div>
+  </div>
+</section>
+
+    
+
+
+    <style>
+      .offcanvas-close-white {
+        filter: invert(1) brightness(2);
+      }
+      .custom-toggler {
+        border: none !important;
+        background: none !important;
+        padding: 0.35rem 0.7rem;
+        border-radius: 50%;
+        transition: background 0.2s;
+        outline: none;
+      }
+      .custom-toggler:focus,
+      .custom-toggler:hover {
+        background: rgba(230,36,41,0.13);
+        box-shadow: 0 0 0 2px #e6242944;
+      }
+      .custom-toggler .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        width: 2.2em;
+        height: 2.2em;
+        background-size: 100% 100%;
+        border-radius: 50%;
+        transition: box-shadow 0.2s;
+      }
+    </style>
+    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
